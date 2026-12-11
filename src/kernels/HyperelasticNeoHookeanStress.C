@@ -32,7 +32,7 @@ void
 HyperelasticNeoHookeanStress::computeQpPK2Stress()
 { 
    	// Deformation gradient
-	RankTwoTensor F = _F[_qp];
+	RankTwoTensor F = _stabilized_deformation_gradient[_qp];
 	
 	RankTwoTensor C = F.transpose() * F;
 	
@@ -44,9 +44,9 @@ HyperelasticNeoHookeanStress::computeQpPK2Stress()
 	// That is, the PK2 Template Class
 	// These are the final submissions of stress and tangent operator
 	
-	_S[_qp] = computePiolaKStress2(_user_mu, _user_lambda, C_inv, F);
+	_pk2_stress[_qp] = computePiolaKStress2(_user_mu, _user_lambda, C_inv, F);
 	
-	_C[_qp] = compute_dSdE(_user_mu, _user_lambda, C_inv, F);
+	_pk2_jacobian[_qp] = compute_dSdE(_user_mu, _user_lambda, C_inv, F);
 }
 
 
